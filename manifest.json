@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "GIFs para YouTube",
+  "version": "1.0",
+  "description": "Busca GIFs en YouTube y copia su enlace con un clic.",
+  "permissions": ["clipboardWrite"],
+  "host_permissions": ["https://api.giphy.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
